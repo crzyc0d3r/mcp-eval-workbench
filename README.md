@@ -1,4 +1,4 @@
-# mcp-eval-workbench
+# Evaluating MCP tool selection and arguments
 
 Two factors decide whether an MCP-powered LLM app works: **does the
 model select the right tool**, and **does it prepare the tool call's
@@ -39,16 +39,7 @@ SDK) and the metric code runs unchanged.
 
 ## Evaluation flow
 
-```mermaid
-flowchart LR
-    Q[24 queries] --> L[model layer<br/>mock or real client]
-    T[tool server<br/>sparse or documented] --> L
-    L --> C[logged tool calls<br/>+ args + outputs]
-    C --> TC[MCPTestCase]
-    TC --> M["ToolUseMetric<br/>min(selection, arguments)"]
-    M --> R[pass/fail + failure reason]
-    R -->|improve docstrings| T
-```
+![Evaluating MCP tool selection and arguments · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 

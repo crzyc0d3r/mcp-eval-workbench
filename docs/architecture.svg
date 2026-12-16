@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="439" height="879" viewBox="0 0 439 879" role="img" aria-labelledby="title description">
+  <title id="title">Evaluating MCP tool selection and arguments · Architecture and data flow</title>
+  <desc id="description">24 queries → model layer mock or real client. tool server sparse or documented → model layer mock or real client. model layer mock or real client → logged tool calls + args + outputs. logged tool calls + args + outputs → MCPTestCase. MCPTestCase → ToolUseMetric min(selection, arguments). ToolUseMetric min(selection, arguments) → pass/fail + failure reason. pass/fail + failure reason → tool server sparse or documented (improve docstrings).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="i-list" class="glyph"><path d="m4 10 4 4 7-8m5 4h24M4 24l4 4 7-8m5 4h24M4 38l4 4 7-8m5 4h24"/></g>
+  </defs>
+  <rect x="1" y="1" width="437" height="877" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M268,68.21 C268,78.26 268,89.55 268,100.5" class="edge-bg"/><path d="M268,68.21 C268,78.26 268,89.55 268,100.5" class="edge"/><polygon class="arrow" points="271.6,100.34 268,110.64 264.39,100.34"/></g>
+    <g class="gray"><path d="M306.52,750.55 C313.97,743.83 320.78,736.29 326,728 348.64,691.99 344,676.53 344,634 344,275 344,275 344,275 344,248.52 330.79,223.09 315.38,202.43" class="edge-bg"/><path d="M306.52,750.55 C313.97,743.83 320.78,736.29 326,728 348.64,691.99 344,676.53 344,634 344,275 344,275 344,275 344,248.52 330.79,223.09 315.38,202.43" class="edge"/><polygon class="arrow" points="312.7,204.86 309.12,194.55 318.35,200.37"/></g>
+    <g class="gray"><path d="M243.96,191.29 C236.92,202.21 229.11,214.33 221.67,225.87" class="edge-bg"/><path d="M243.96,191.29 C236.92,202.21 229.11,214.33 221.67,225.87" class="edge"/><polygon class="arrow" points="224.84,227.61 216.22,234.31 218.77,223.7"/></g>
+    <g class="gray"><path d="M185.21,314.34 C183.89,324.66 182.43,336 181.05,346.81" class="edge-bg"/><path d="M185.21,314.34 C183.89,324.66 182.43,336 181.05,346.81" class="edge"/><polygon class="arrow" points="184.67,346.91 179.78,356.67 177.52,345.99"/></g>
+    <g class="gray"><path d="M168.19,429.21 C166.1,439.38 163.76,450.81 161.49,461.87" class="edge-bg"/><path d="M168.19,429.21 C166.1,439.38 163.76,450.81 161.49,461.87" class="edge"/><polygon class="arrow" points="165.07,462.36 159.46,471.73 158,460.91"/></g>
+    <g class="gray"><path d="M149.72,552.34 C149.37,562.55 148.99,573.75 148.62,584.44" class="edge-bg"/><path d="M149.72,552.34 C149.37,562.55 148.99,573.75 148.62,584.44" class="edge"/><polygon class="arrow" points="152.23,584.47 148.28,594.64 145.02,584.22"/></g>
+    <g class="gray"><path d="M138.28,667.36 C135.2,686.32 134.7,709.82 145,728 147.6,732.58 150.7,736.86 154.18,740.83" class="edge-bg"/><path d="M138.28,667.36 C135.2,686.32 134.7,709.82 145,728 147.6,732.58 150.7,736.86 154.18,740.83" class="edge"/><polygon class="arrow" points="156.56,738.13 161.37,747.92 151.5,743.26"/></g>
+    <g class="ink"><rect class="node" x="184.5" y="0" width="167" height="68" rx="14"/><circle class="well" cx="215.5" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(202.3,20.8) scale(.55)"/><text x="289" y="40" class="main">24 queries</text></g>
+    <g class="violet"><rect class="node" x="149" y="115" width="238" height="76" rx="14"/><circle class="well" cx="180" cy="153" r="20"/><use xlink:href="#i-chip" transform="translate(166.8,139.8) scale(.55)"/><text x="289" y="147.5" class="main">model layer</text><text x="289" y="170.5" class="sub">mock or real client</text></g>
+    <g class="blue"><rect class="node" x="109.5" y="751" width="271" height="76" rx="14"/><circle class="well" cx="140.5" cy="789" r="20"/><use xlink:href="#i-file" transform="translate(127.3,775.8) scale(.55)"/><text x="266" y="783.5" class="main">tool server</text><text x="266" y="806.5" class="sub">sparse or documented</text></g>
+    <g class="green"><rect class="node" x="78.5" y="238" width="223" height="76" rx="14"/><circle class="well" cx="109.5" cy="276" r="20"/><use xlink:href="#i-check" transform="translate(96.3,262.8) scale(.55)"/><text x="211" y="270.5" class="main">logged tool calls</text><text x="211" y="293.5" class="sub">+ args + outputs</text></g>
+    <g class="blue"><rect class="node" x="78.5" y="361" width="193" height="68" rx="14"/><circle class="well" cx="109.5" cy="395" r="20"/><use xlink:href="#i-list" transform="translate(96.3,381.8) scale(.55)"/><text x="196" y="401" class="main">MCPTestCase</text></g>
+    <g class="green"><rect class="node" x="0" y="476" width="302" height="76" rx="14"/><circle class="well" cx="31" cy="514" r="20"/><use xlink:href="#i-bars" transform="translate(17.8,500.8) scale(.55)"/><text x="172" y="508.5" class="main">ToolUseMetric</text><text x="172" y="531.5" class="sub">min(selection, arguments)</text></g>
+    <g class="blue"><rect class="node" x="2" y="599" width="290" height="68" rx="14"/><circle class="well" cx="33" cy="633" r="20"/><use xlink:href="#i-list" transform="translate(19.8,619.8) scale(.55)"/><text x="168" y="639" class="main">pass/fail + failure reason</text></g>
+    <g class="gray"><rect class="pill" x="149" y="694" width="171" height="30" rx="10"/><text x="234.5" y="714.6" class="badge">improve docstrings</text></g>
+  </g>
+</svg>

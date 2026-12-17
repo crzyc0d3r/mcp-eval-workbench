@@ -15,8 +15,8 @@ The workflow mirrors how MCP evaluation is done in practice:
    arguments and output,
 3. build a test case per query (input, tools invoked, arguments,
    final response),
-4. score each case with a tool-use metric: `min(tool selection score,
-   argument correctness score)`, 0-1, pass threshold 0.5,
+4. score each case using $`\min(S,A)`$, where $`S`$ measures tool selection and
+   $`A`$ measures argument correctness on a 0–1 scale. A case passes at 0.5 or above,
 5. read the failure reasons, improve the tool descriptions, re-run.
 
 The "LLM" here is a deterministic mock whose two failure modes are the
@@ -34,7 +34,7 @@ SDK) and the metric code runs unchanged.
 | `tools.py` | The MCP-style tool server: `unit_convert` and `date_diff`, in `sparse` and `documented` variants (identical behavior, different docstrings) |
 | `mock_llm.py` | Deterministic model stand-in: keyword-overlap tool selection + entity extraction, with normalization gated on the presence of an `Args:` spec |
 | `cases.py` | 24 evaluation queries with expected tool + expected arguments |
-| `metrics.py` | `MCPTestCase` and `ToolUseMetric` (`final = min(selection, arguments)`, threshold 0.5) |
+| `metrics.py` | `MCPTestCase` and `ToolUseMetric` ($`\mathrm{score}=\min(S,A)`$, threshold 0.5) |
 | `run_eval.py` | Runs both variants over all cases, prints per-failure reasons and the summary |
 
 ## Evaluation flow
